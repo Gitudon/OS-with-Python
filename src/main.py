@@ -1,9 +1,10 @@
-import boots
-import login
+from boots import Boots
+from login import Login
 
 
 def main():
-    boots.boot()
+    boot = Boots()
+    boot.boot()
 
 
 if __name__ == "__main__":
