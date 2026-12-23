@@ -1,4 +1,4 @@
-from ..db.users import Users
+from db.users import Users
 
 
 class Login:
@@ -9,4 +9,7 @@ class Login:
     def login(self):
         self.username = input("Enter your username: ")
         self.password = input("Enter your password: ")
-        print(f"Welcome, {self.username}!")
+        if Users.authenticate(self.username, self.password):
+            print(f"Welcome, {self.username}!")
+        else:
+            print("Invalid username or password.")
